@@ -514,20 +514,36 @@
   to = "/enrollment_tool/index.html"
   status = 200
 
-# FullStory lives in /enrollment_tool/. These rewrites only match /fullstory
-# and leave /, the audit form, and other routes alone.
+# AdToSeat lives in /enrollment_tool/. /adtoseat rewrites to those files.
+# /fullstory is a permanent redirect to /adtoseat. These rules leave /,
+# the audit form, and other routes alone.
 [[redirects]]
   from = "/fullstory"
-  to = "/enrollment_tool/index.html"
-  status = 200
+  to = "/adtoseat"
+  status = 301
 
 [[redirects]]
   from = "/fullstory/"
+  to = "/adtoseat/"
+  status = 301
+
+[[redirects]]
+  from = "/fullstory/*"
+  to = "/adtoseat/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/adtoseat"
   to = "/enrollment_tool/index.html"
   status = 200
 
 [[redirects]]
-  from = "/fullstory/*"
+  from = "/adtoseat/"
+  to = "/enrollment_tool/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/adtoseat/*"
   to = "/enrollment_tool/:splat"
   status = 200
 
