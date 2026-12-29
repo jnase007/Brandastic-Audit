@@ -153,6 +153,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'shopify': 18,
       'shopify-store': 18,
       'shopify-admin': 18,
+      'gohighlevel': 19,
+      'go-high-level': 19,
+      'highlevel': 19,
+      'high-level': 19,
+      'ghl': 19,
     };
 
     // Check URL on load
@@ -172,7 +177,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     // Update URL when tab is clicked
     var origShowStep = window.showStep;
-    var slugs = ['google-ads','google-tag-manager','google-analytics','google-search-console','meta','instagram','tiktok','linkedin','yelp','website','doordash','instacart','bing','mailchimp','merchant-center','local-services','amazon','klaviyo','shopify'];
+    var slugs = ['google-ads','google-tag-manager','google-analytics','google-search-console','meta','instagram','tiktok','linkedin','yelp','website','doordash','instacart','bing','mailchimp','merchant-center','local-services','amazon','klaviyo','shopify','gohighlevel'];
   </script>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen">
@@ -298,6 +303,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <div class="text-base font-bold text-gray-900 group-hover:text-black">Shopify</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
+        <button type="button" onclick="openChannel(19)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
+          <div class="text-xs font-semibold text-gray-400 mb-1">20</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">GoHighLevel</div>
+          <div class="text-xs text-gray-400 mt-1">View steps →</div>
+        </button>
       </div>
     </div>
 
@@ -324,6 +334,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <button type="button" onclick="openChannel(16)" id="tab-16" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Amazon</button>
         <button type="button" onclick="openChannel(17)" id="tab-17" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Klaviyo</button>
         <button type="button" onclick="openChannel(18)" id="tab-18" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Shopify</button>
+        <button type="button" onclick="openChannel(19)" id="tab-19" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">GoHighLevel</button>
       </div>
     </div>
 
@@ -1567,7 +1578,87 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
         <div class="flex items-center justify-between">
           <button onclick="markDone(18)" id="done-18" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
-          <button onclick="showStep(17)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+          <div class="flex items-center gap-4">
+            <button onclick="showStep(17)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(19)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: GoHighLevel →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 20: GoHighLevel -->
+    <div class="step-panel" id="panel-19">
+      <div class="bg-white rounded-2xl border border-gray-200 p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
+            <span class="text-lg font-bold text-indigo-700">20</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold">GoHighLevel</h2>
+            <p class="text-sm text-gray-400">Add Brandastic as an Admin user on your sub-account so we can manage CRM, calendars, and automations</p>
+          <div data-step-id-box class="mt-4 mb-2 p-4 bg-gray-50 border border-gray-200 rounded-xl flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wide">Invite email for this step</p>
+              <p class="text-sm font-bold text-gray-900">seo@brandastic.com</p>
+            </div>
+            <button type="button" onclick="navigator.clipboard.writeText('seo@brandastic.com'); this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',2000)" class="text-xs font-semibold bg-gray-900 text-white px-3 py-1.5 rounded-full">Copy</button>
+          </div>
+          </div>
+        </div>
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">a</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Sign in and open your sub-account</p>
+              <p class="text-xs text-gray-500 mt-0.5">Sign in at <a href="https://app.gohighlevel.com/" target="_blank" class="text-blue-600 underline">app.gohighlevel.com</a> (or your agency's white-label login) and open your business's sub-account.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">b</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Add Brandastic as a user</p>
+              <p class="text-xs text-gray-500 mt-0.5">Go to <strong>Settings → My Staff → Add</strong> (GoHighLevel's button may say Add Employee). The menu is sometimes labeled <strong>Team</strong>.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">c</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Add seo@brandastic.com as an Admin user</p>
+              <p class="text-xs text-gray-500 mt-0.5">Enter First name <strong>Brandastic</strong>, Last name <strong>Agency</strong>, email <strong>seo@brandastic.com</strong>.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">d</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Set Role to Admin and keep modules enabled</p>
+              <p class="text-xs text-gray-500 mt-0.5">Under <strong>User Roles</strong> set Role to <strong>Admin</strong> (User Type: Account). Under <strong>User Permissions</strong> leave all modules enabled (Contacts, Conversations, Opportunities, Calendars, Marketing, Automation/Workflows, Sites/Funnels, Reporting, Settings).</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">e</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Click Save</p>
+              <p class="text-xs text-gray-500 mt-0.5">Click <strong>Save</strong>. We'll receive an invite email and confirm within 24 hours.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-amber-50 border border-amber-100 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">!</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Managed by another agency?</p>
+              <p class="text-xs text-gray-500 mt-0.5">If your GoHighLevel account is managed by another agency, ask them to add <strong>seo@brandastic.com</strong> as an Admin user on your sub-account.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-amber-50 border border-amber-100 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">!</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Using GoHighLevel for lead forms or calendars?</p>
+              <p class="text-xs text-gray-500 mt-0.5">Connect it with the <button type="button" onclick="showStep(0)" class="text-blue-600 underline font-semibold">Google Ads</button> and <button type="button" onclick="showStep(4)" class="text-blue-600 underline font-semibold">Meta Ads</button> steps so we can track conversions.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <button onclick="markDone(19)" id="done-19" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="showStep(18)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
         </div>
       </div>
     </div>
@@ -1596,7 +1687,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </footer>
 
   <script>
-    const completed = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
+    const completed = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
     let currentStep = 0;
 
     
@@ -1629,7 +1720,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       document.getElementById('panel-' + index).classList.add('active');
       document.getElementById('tab-' + index).classList.add('active');
       // Update URL with channel slug
-      var slugs = ['google-ads','tag-manager','analytics','search-console','meta','instagram','tiktok','linkedin','yelp','website','doordash','instacart','bing','mailchimp','merchant-center','local-services','amazon','klaviyo','shopify'];
+      var slugs = ['google-ads','tag-manager','analytics','search-console','meta','instagram','tiktok','linkedin','yelp','website','doordash','instacart','bing','mailchimp','merchant-center','local-services','amazon','klaviyo','shopify','gohighlevel'];
       if (slugs[index]) history.replaceState(null, '', '/onboarding#' + slugs[index]);
     }
 
@@ -1643,17 +1734,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
       // Update tab
       const tab = document.getElementById('tab-' + index);
-      tab.classList.add('completed');
+      if (tab) tab.classList.add('completed');
       const num = document.getElementById('num-' + index);
-      num.textContent = '✓';
-      num.className = 'w-6 h-6 rounded-full bg-white text-green-600 flex items-center justify-center text-xs font-bold';
+      if (num) {
+        num.textContent = '✓';
+        num.className = 'w-6 h-6 rounded-full bg-white text-green-600 flex items-center justify-center text-xs font-bold';
+      }
 
       // Update progress
       const doneCount = completed.filter(Boolean).length;
-      document.getElementById('progress').style.width = (doneCount / 18 * 100) + '%';
+      const progress = document.getElementById('progress');
+      if (progress) progress.style.width = (doneCount / 20 * 100) + '%';
 
       // If all done, show completion
-      if (doneCount === 18) {
+      if (doneCount === 20) {
         setTimeout(() => {
           document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
           document.getElementById('panel-done').classList.add('active');
