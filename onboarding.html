@@ -127,37 +127,41 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       'instagram': 5,
       'tiktok': 6,
       'linkedin': 7,
-      'yelp': 8,
+      'google-business-profile': 8,
       'google-business': 8,
       'gbp': 8,
-      'website': 9,
-      'doordash': 10,
-      'mailchimp': 13,
-      'merchant-center': 14,
-      'merchant': 14,
-      'gmc': 14,
-      'google-merchant': 14,
-      'google-merchant-center': 14,
-      'local-services': 15,
-      'local-services-ads': 15,
-      'lsa': 15,
-      'google-lsa': 15,
-      'localservices': 15,
-      'amazon': 16,
-      'amazon-seller': 16,
-      'amazon-ads': 16,
-      'seller-central': 16,
-      'klaviyo': 17,
-      'email': 17,
-      'esp': 17,
-      'shopify': 18,
-      'shopify-store': 18,
-      'shopify-admin': 18,
-      'gohighlevel': 19,
-      'go-high-level': 19,
-      'highlevel': 19,
-      'high-level': 19,
-      'ghl': 19,
+      'gmb': 8,
+      'yelp': 9,
+      'website': 10,
+      'doordash': 11,
+      'instacart': 12,
+      'bing': 13,
+      'mailchimp': 14,
+      'merchant-center': 15,
+      'merchant': 15,
+      'gmc': 15,
+      'google-merchant': 15,
+      'google-merchant-center': 15,
+      'local-services': 16,
+      'local-services-ads': 16,
+      'lsa': 16,
+      'google-lsa': 16,
+      'localservices': 16,
+      'amazon': 17,
+      'amazon-seller': 17,
+      'amazon-ads': 17,
+      'seller-central': 17,
+      'klaviyo': 18,
+      'email': 18,
+      'esp': 18,
+      'shopify': 19,
+      'shopify-store': 19,
+      'shopify-admin': 19,
+      'gohighlevel': 20,
+      'go-high-level': 20,
+      'highlevel': 20,
+      'high-level': 20,
+      'ghl': 20,
     };
 
     // Check URL on load
@@ -177,7 +181,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     // Update URL when tab is clicked
     var origShowStep = window.showStep;
-    var slugs = ['google-ads','google-tag-manager','google-analytics','google-search-console','meta','instagram','tiktok','linkedin','yelp','website','doordash','instacart','bing','mailchimp','merchant-center','local-services','amazon','klaviyo','shopify','gohighlevel'];
+    var slugs = ['google-ads','google-tag-manager','google-analytics','google-search-console','meta','instagram','tiktok','linkedin','google-business-profile','yelp','website','doordash','instacart','bing','mailchimp','merchant-center','local-services','amazon','klaviyo','shopify','gohighlevel'];
   </script>
 </head>
 <body class="bg-gray-50 text-gray-900 min-h-screen">
@@ -250,61 +254,66 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </button>
         <button type="button" onclick="openChannel(8)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">09</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Yelp / GBP</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Google Business Profile</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(9)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">10</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Website</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Yelp</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(10)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">11</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">DoorDash</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Website</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(11)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">12</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Instacart</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">DoorDash</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(12)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">13</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Bing</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Instacart</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(13)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">14</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Mailchimp</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Bing</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(14)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">15</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Merchant Center</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Mailchimp</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(15)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">16</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Local Services</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Merchant Center</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(16)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">17</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Amazon</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Local Services</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(17)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">18</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Klaviyo</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Amazon</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(18)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">19</div>
-          <div class="text-base font-bold text-gray-900 group-hover:text-black">Shopify</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Klaviyo</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
         <button type="button" onclick="openChannel(19)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
           <div class="text-xs font-semibold text-gray-400 mb-1">20</div>
+          <div class="text-base font-bold text-gray-900 group-hover:text-black">Shopify</div>
+          <div class="text-xs text-gray-400 mt-1">View steps →</div>
+        </button>
+        <button type="button" onclick="openChannel(20)" class="channel-home-btn text-left rounded-2xl border border-gray-200 bg-white px-5 py-4 hover:border-gray-900 hover:shadow-sm transition group">
+          <div class="text-xs font-semibold text-gray-400 mb-1">21</div>
           <div class="text-base font-bold text-gray-900 group-hover:text-black">GoHighLevel</div>
           <div class="text-xs text-gray-400 mt-1">View steps →</div>
         </button>
@@ -323,18 +332,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <button type="button" onclick="openChannel(5)" id="tab-5" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Instagram</button>
         <button type="button" onclick="openChannel(6)" id="tab-6" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">TikTok</button>
         <button type="button" onclick="openChannel(7)" id="tab-7" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">LinkedIn</button>
-        <button type="button" onclick="openChannel(8)" id="tab-8" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Yelp / GBP</button>
-        <button type="button" onclick="openChannel(9)" id="tab-9" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Website</button>
-        <button type="button" onclick="openChannel(10)" id="tab-10" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">DoorDash</button>
-        <button type="button" onclick="openChannel(11)" id="tab-11" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Instacart</button>
-        <button type="button" onclick="openChannel(12)" id="tab-12" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Bing</button>
-        <button type="button" onclick="openChannel(13)" id="tab-13" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Mailchimp</button>
-        <button type="button" onclick="openChannel(14)" id="tab-14" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Merchant Center</button>
-        <button type="button" onclick="openChannel(15)" id="tab-15" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Local Services</button>
-        <button type="button" onclick="openChannel(16)" id="tab-16" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Amazon</button>
-        <button type="button" onclick="openChannel(17)" id="tab-17" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Klaviyo</button>
-        <button type="button" onclick="openChannel(18)" id="tab-18" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Shopify</button>
-        <button type="button" onclick="openChannel(19)" id="tab-19" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">GoHighLevel</button>
+        <button type="button" onclick="openChannel(8)" id="tab-8" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Google Business Profile</button>
+        <button type="button" onclick="openChannel(9)" id="tab-9" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Yelp</button>
+        <button type="button" onclick="openChannel(10)" id="tab-10" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Website</button>
+        <button type="button" onclick="openChannel(11)" id="tab-11" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">DoorDash</button>
+        <button type="button" onclick="openChannel(12)" id="tab-12" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Instacart</button>
+        <button type="button" onclick="openChannel(13)" id="tab-13" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Bing</button>
+        <button type="button" onclick="openChannel(14)" id="tab-14" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Mailchimp</button>
+        <button type="button" onclick="openChannel(15)" id="tab-15" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Merchant Center</button>
+        <button type="button" onclick="openChannel(16)" id="tab-16" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Local Services</button>
+        <button type="button" onclick="openChannel(17)" id="tab-17" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Amazon</button>
+        <button type="button" onclick="openChannel(18)" id="tab-18" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Klaviyo</button>
+        <button type="button" onclick="openChannel(19)" id="tab-19" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">Shopify</button>
+        <button type="button" onclick="openChannel(20)" id="tab-20" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold border border-gray-200 bg-white whitespace-nowrap transition-all">GoHighLevel</button>
       </div>
     </div>
 
@@ -383,7 +393,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <span class="w-7 h-7 rounded-full bg-lime-100 text-lime-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">+</span>
             <div>
               <p class="text-sm font-medium text-gray-900">Running Shopping / Performance Max product ads?</p>
-              <p class="text-xs text-gray-500 mt-0.5">Also complete the <button type="button" onclick="showStep(14)" class="text-blue-600 underline font-semibold">Google Merchant Center</button> step so we can manage your product feed.</p>
+              <p class="text-xs text-gray-500 mt-0.5">Also complete the <button type="button" onclick="showStep(15)" class="text-blue-600 underline font-semibold">Google Merchant Center</button> step so we can manage your product feed.</p>
             </div>
           </div>
         </div>
@@ -790,22 +800,99 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <button onclick="markDone(7)" id="done-7" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex gap-3">
             <button onclick="showStep(6)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(8)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Yelp / GBP →</button>
+            <button onclick="showStep(8)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Google Business Profile →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 9: Yelp / Google Business Profile -->
+    <!-- Step 9: Google Business Profile -->
     <div class="step-panel" id="panel-8">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
-          <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-orange-600">9</span>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
+            <span class="text-lg font-bold text-blue-600">9</span>
           </div>
           <div>
-            <h2 class="text-xl font-bold">Yelp & Google Business Profile</h2>
-            <p class="text-sm text-gray-400">Share local listing access for reputation management</p>
+            <h2 class="text-xl font-bold">Google Business Profile</h2>
+            <p class="text-sm text-gray-400">Share listing access so we can manage your Google Business Profile</p>
+          <div data-step-id-box class="mt-4 mb-2 p-4 bg-gray-50 border border-gray-200 rounded-xl flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wide">Invite email for this step</p>
+              <p class="text-sm font-bold text-gray-900">seo@brandastic.com</p>
+            </div>
+            <button type="button" onclick="navigator.clipboard.writeText('seo@brandastic.com'); this.textContent='Copied'; setTimeout(()=>this.textContent='Copy',2000)" class="text-xs font-semibold bg-gray-900 text-white px-3 py-1.5 rounded-full">Copy</button>
+          </div>
+          </div>
+        </div>
+        <div class="space-y-4 mb-8">
+          <div class="p-4 bg-blue-50 border border-blue-100 rounded-xl">
+            <p class="text-sm font-semibold text-blue-900">Invite Brandastic as a Manager</p>
+            <p class="text-xs text-blue-800/80 mt-1">Use <strong>seo@brandastic.com</strong> and choose the <strong>Manager</strong> role. Do not make us Owner unless we ask.</p>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">a</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Go to Google Business Profile</p>
+              <p class="text-xs text-gray-500 mt-0.5">Open <a href="https://business.google.com/" target="_blank" class="text-blue-600 underline">business.google.com</a> and sign in as the owner</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">b</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Select your business</p>
+              <p class="text-xs text-gray-500 mt-0.5">Choose the location we manage. If you have multiple locations, add us on each one we manage.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">c</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Open Users</p>
+              <p class="text-xs text-gray-500 mt-0.5">Open <strong>Users</strong> (or <strong>People and access</strong>)</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">d</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Add users</p>
+              <p class="text-xs text-gray-500 mt-0.5">Click <strong>Add users</strong></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">e</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Enter the invite email</p>
+              <p class="text-xs text-gray-500 mt-0.5">Enter <strong>seo@brandastic.com</strong></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">f</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Choose Manager and send the invite</p>
+              <p class="text-xs text-gray-500 mt-0.5">Choose the <strong>Manager</strong> role and send the invite. If you have multiple locations, add us on each one we manage.</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <button onclick="markDone(8)" id="done-8" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <div class="flex gap-3">
+            <button onclick="showStep(7)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(9)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Yelp →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 10: Yelp -->
+    <div class="step-panel" id="panel-9">
+      <div class="bg-white rounded-2xl border border-gray-200 p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center">
+            <span class="text-lg font-bold text-orange-600">10</span>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold">Yelp</h2>
+            <p class="text-sm text-gray-400">Share Yelp for Business access for reputation management</p>
           <div data-step-id-box class="mt-4 mb-2 p-4 bg-gray-50 border border-gray-200 rounded-xl flex flex-wrap items-center justify-between gap-3">
             <div>
               <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wide">Invite email for this step</p>
@@ -817,40 +904,54 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
         <div class="space-y-4 mb-8">
           <div class="p-4 bg-orange-50 border border-orange-100 rounded-xl">
-            <p class="text-sm font-semibold text-orange-900">Add Brandastic on both listings</p>
-            <p class="text-xs text-orange-800/80 mt-1">Use <strong>seo@brandastic.com</strong>. For Google, choose <strong>Manager</strong> (not Owner unless we ask).</p>
+            <p class="text-sm font-semibold text-orange-900">Invite Brandastic with full access</p>
+            <p class="text-xs text-orange-800/80 mt-1">Use <strong>seo@brandastic.com</strong> and grant full access on Yelp for Business.</p>
           </div>
           <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
             <span class="w-7 h-7 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">a</span>
             <div>
-              <p class="text-sm font-medium text-gray-900">Google Business Profile (formerly Google My Business)</p>
-              <p class="text-xs text-gray-500 mt-0.5">Go to <a href="https://business.google.com/" target="_blank" class="text-blue-600 underline">business.google.com</a> → sign in as the owner → select your business → <strong>Users</strong> (or <strong>People and access</strong>) → <strong>Add users</strong> → enter <strong>seo@brandastic.com</strong> → role <strong>Manager</strong> → send invite. If you have multiple locations, add us on each one we manage.</p>
+              <p class="text-sm font-medium text-gray-900">Go to Yelp for Business</p>
+              <p class="text-xs text-gray-500 mt-0.5">Open <a href="https://biz.yelp.com/" target="_blank" class="text-blue-600 underline">biz.yelp.com</a> and sign in</p>
             </div>
           </div>
           <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
             <span class="w-7 h-7 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">b</span>
             <div>
-              <p class="text-sm font-medium text-gray-900">Yelp for Business</p>
-              <p class="text-xs text-gray-500 mt-0.5">Go to <a href="https://biz.yelp.com/" target="_blank" class="text-blue-600 underline">biz.yelp.com</a> → <strong>Account Settings → User Management</strong> → invite <strong>seo@brandastic.com</strong> with full access</p>
+              <p class="text-sm font-medium text-gray-900">Open Account Settings</p>
+              <p class="text-xs text-gray-500 mt-0.5">Go to <strong>Account Settings</strong></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">c</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Open User Management</p>
+              <p class="text-xs text-gray-500 mt-0.5">Open <strong>User Management</strong></p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
+            <span class="w-7 h-7 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">d</span>
+            <div>
+              <p class="text-sm font-medium text-gray-900">Invite Brandastic</p>
+              <p class="text-xs text-gray-500 mt-0.5">Invite <strong>seo@brandastic.com</strong> with full access</p>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(8)" id="done-8" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="markDone(9)" id="done-9" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex gap-3">
-            <button onclick="showStep(7)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(9)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Website →</button>
+            <button onclick="showStep(8)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(10)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Website →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 10: Website Access -->
-    <div class="step-panel" id="panel-9">
+    <!-- Step 11: Website Access -->
+    <div class="step-panel" id="panel-10">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-teal-600">10</span>
+            <span class="text-lg font-bold text-teal-600">11</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Website Access</h2>
@@ -927,18 +1028,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(9)" id="done-9" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
-          <button onclick="showStep(8)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+          <button onclick="markDone(10)" id="done-10" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="showStep(9)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
         </div>
       </div>
     </div>
 
-    <!-- Step 11: DoorDash -->
-    <div class="step-panel" id="panel-10">
+    <!-- Step 12: DoorDash -->
+    <div class="step-panel" id="panel-11">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-red-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-red-600">11</span>
+            <span class="text-lg font-bold text-red-600">12</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">DoorDash Ads</h2>
@@ -983,21 +1084,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(10)" id="done-10" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="markDone(11)" id="done-11" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex gap-3">
-            <button onclick="showStep(9)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(11)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Instacart →</button>
+            <button onclick="showStep(10)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(12)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Instacart →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 12: Instacart -->
-    <div class="step-panel" id="panel-11">
+    <!-- Step 13: Instacart -->
+    <div class="step-panel" id="panel-12">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-emerald-600">12</span>
+            <span class="text-lg font-bold text-emerald-600">13</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Instacart Ads</h2>
@@ -1042,18 +1143,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(11)" id="done-11" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
-          <button onclick="showStep(10)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+          <button onclick="markDone(12)" id="done-12" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="showStep(11)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
         </div>
       </div>
     </div>
 
-    <!-- Step 13: Bing / Microsoft Ads -->
-    <div class="step-panel" id="panel-12">
+    <!-- Step 14: Bing / Microsoft Ads -->
+    <div class="step-panel" id="panel-13">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-cyan-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-cyan-600">13</span>
+            <span class="text-lg font-bold text-cyan-600">14</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Microsoft / Bing Ads</h2>
@@ -1105,22 +1206,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(12)" id="done-12" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
-          <button onclick="showStep(11)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+          <button onclick="markDone(13)" id="done-13" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="showStep(12)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
         </div>
       </div>
     </div>
 
-    <!-- Step 14: Mailchimp -->
-    <div class="step-panel" id="panel-13">
+    <!-- Step 15: Mailchimp -->
+    <div class="step-panel" id="panel-14">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-yellow-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-yellow-600">14</span>
+            <span class="text-lg font-bold text-yellow-600">15</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Mailchimp</h2>
-            <p class="text-sm text-gray-400">Invite Brandastic as a user to your Mailchimp account. Using Klaviyo? See the <button type="button" onclick="showStep(17)" class="text-blue-600 underline font-semibold">Klaviyo</button> step.</p>
+            <p class="text-sm text-gray-400">Invite Brandastic as a user to your Mailchimp account. Using Klaviyo? See the <button type="button" onclick="showStep(18)" class="text-blue-600 underline font-semibold">Klaviyo</button> step.</p>
           <div data-step-id-box class="mt-4 mb-2 p-4 bg-gray-50 border border-gray-200 rounded-xl flex flex-wrap items-center justify-between gap-3">
             <div>
               <p class="text-[10px] text-gray-400 uppercase font-semibold tracking-wide">Invite email for this step</p>
@@ -1175,21 +1276,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(13)" id="done-13" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="markDone(14)" id="done-14" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex items-center gap-4">
-            <button onclick="showStep(12)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(14)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Merchant Center →</button>
+            <button onclick="showStep(13)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(15)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Merchant Center →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 15: Google Merchant Center -->
-    <div class="step-panel" id="panel-14">
+    <!-- Step 16: Google Merchant Center -->
+    <div class="step-panel" id="panel-15">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-lime-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-lime-600">15</span>
+            <span class="text-lg font-bold text-lime-600">16</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Google Merchant Center</h2>
@@ -1248,21 +1349,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(14)" id="done-14" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="markDone(15)" id="done-15" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex items-center gap-4">
-            <button onclick="showStep(13)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(15)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Local Services Ads →</button>
+            <button onclick="showStep(14)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(16)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Local Services Ads →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 16: Google Local Services Ads -->
-    <div class="step-panel" id="panel-15">
+    <!-- Step 17: Google Local Services Ads -->
+    <div class="step-panel" id="panel-16">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-blue-600">16</span>
+            <span class="text-lg font-bold text-blue-600">17</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Google Local Services Ads</h2>
@@ -1309,7 +1410,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">e</span>
             <div>
               <p class="text-sm font-medium text-gray-900">Confirm Google Business Profile is connected</p>
-              <p class="text-xs text-gray-500 mt-0.5">Your LSA profile should be tied to the correct GBP location. If you haven't already, also complete the <button type="button" onclick="showStep(8)" class="text-blue-600 underline font-semibold">Yelp / GBP</button> step and add <strong>seo@brandastic.com</strong> as a GBP Manager</p>
+              <p class="text-xs text-gray-500 mt-0.5">Your LSA profile should be tied to the correct GBP location. If you haven't already, also complete the <button type="button" onclick="showStep(8)" class="text-blue-600 underline font-semibold">Google Business Profile</button> step and add <strong>seo@brandastic.com</strong> as a GBP Manager</p>
             </div>
           </div>
           <div class="flex items-start gap-3 p-4 bg-gray-50 rounded-xl">
@@ -1328,21 +1429,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(15)" id="done-15" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="markDone(16)" id="done-16" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex items-center gap-4">
-            <button onclick="showStep(14)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(16)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Amazon →</button>
+            <button onclick="showStep(15)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(17)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Amazon →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 17: Amazon Seller Central / Amazon Ads -->
-    <div class="step-panel" id="panel-16">
+    <!-- Step 18: Amazon Seller Central / Amazon Ads -->
+    <div class="step-panel" id="panel-17">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-amber-700">17</span>
+            <span class="text-lg font-bold text-amber-700">18</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Amazon Store</h2>
@@ -1413,21 +1514,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(16)" id="done-16" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="markDone(17)" id="done-17" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex items-center gap-4">
-            <button onclick="showStep(15)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(17)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Klaviyo →</button>
+            <button onclick="showStep(16)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(18)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Klaviyo →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 18: Klaviyo -->
-    <div class="step-panel" id="panel-17">
+    <!-- Step 19: Klaviyo -->
+    <div class="step-panel" id="panel-18">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-fuchsia-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-fuchsia-700">18</span>
+            <span class="text-lg font-bold text-fuchsia-700">19</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Klaviyo</h2>
@@ -1488,25 +1589,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             <span class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">!</span>
             <div>
               <p class="text-sm font-medium text-gray-900">Using Mailchimp instead?</p>
-              <p class="text-xs text-gray-500 mt-0.5">Complete the <button type="button" onclick="showStep(13)" class="text-blue-600 underline font-semibold">Mailchimp</button> step instead (or in addition if you use both).</p>
+              <p class="text-xs text-gray-500 mt-0.5">Complete the <button type="button" onclick="showStep(14)" class="text-blue-600 underline font-semibold">Mailchimp</button> step instead (or in addition if you use both).</p>
             </div>
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(17)" id="done-17" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="markDone(18)" id="done-18" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex gap-4 items-center">
-            <button onclick="showStep(16)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(18)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Shopify →</button>
+            <button onclick="showStep(17)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(19)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: Shopify →</button>
           </div>
         </div>
       </div>
     </div>
-    <!-- Step 19: Shopify -->
-    <div class="step-panel" id="panel-18">
+    <!-- Step 20: Shopify -->
+    <div class="step-panel" id="panel-19">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-green-700">19</span>
+            <span class="text-lg font-bold text-green-700">20</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">Shopify</h2>
@@ -1577,21 +1678,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </div>
 
         <div class="flex items-center justify-between">
-          <button onclick="markDone(18)" id="done-18" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="markDone(19)" id="done-19" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
           <div class="flex items-center gap-4">
-            <button onclick="showStep(17)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
-            <button onclick="showStep(19)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: GoHighLevel →</button>
+            <button onclick="showStep(18)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+            <button onclick="showStep(20)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">Next: GoHighLevel →</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Step 20: GoHighLevel -->
-    <div class="step-panel" id="panel-19">
+    <!-- Step 21: GoHighLevel -->
+    <div class="step-panel" id="panel-20">
       <div class="bg-white rounded-2xl border border-gray-200 p-8">
         <div class="flex items-center gap-3 mb-6">
           <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center">
-            <span class="text-lg font-bold text-indigo-700">20</span>
+            <span class="text-lg font-bold text-indigo-700">21</span>
           </div>
           <div>
             <h2 class="text-xl font-bold">GoHighLevel</h2>
@@ -1657,8 +1758,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </div>
         </div>
         <div class="flex items-center justify-between">
-          <button onclick="markDone(19)" id="done-19" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
-          <button onclick="showStep(18)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
+          <button onclick="markDone(20)" id="done-20" class="px-6 py-2.5 bg-gray-900 text-white rounded-full text-sm font-semibold hover:bg-gray-700 transition">Mark as Done ✓</button>
+          <button onclick="showStep(19)" class="text-sm text-gray-400 hover:text-gray-900 font-medium transition">← Back</button>
         </div>
       </div>
     </div>
@@ -1687,7 +1788,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </footer>
 
   <script>
-    const completed = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
+    const completed = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
     let currentStep = 0;
 
     
@@ -1720,7 +1821,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       document.getElementById('panel-' + index).classList.add('active');
       document.getElementById('tab-' + index).classList.add('active');
       // Update URL with channel slug
-      var slugs = ['google-ads','tag-manager','analytics','search-console','meta','instagram','tiktok','linkedin','yelp','website','doordash','instacart','bing','mailchimp','merchant-center','local-services','amazon','klaviyo','shopify','gohighlevel'];
+      var slugs = ['google-ads','tag-manager','analytics','search-console','meta','instagram','tiktok','linkedin','google-business-profile','yelp','website','doordash','instacart','bing','mailchimp','merchant-center','local-services','amazon','klaviyo','shopify','gohighlevel'];
       if (slugs[index]) history.replaceState(null, '', '/onboarding#' + slugs[index]);
     }
 
@@ -1744,10 +1845,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       // Update progress
       const doneCount = completed.filter(Boolean).length;
       const progress = document.getElementById('progress');
-      if (progress) progress.style.width = (doneCount / 20 * 100) + '%';
+      if (progress) progress.style.width = (doneCount / 21 * 100) + '%';
 
       // If all done, show completion
-      if (doneCount === 20) {
+      if (doneCount === 21) {
         setTimeout(() => {
           document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
           document.getElementById('panel-done').classList.add('active');
