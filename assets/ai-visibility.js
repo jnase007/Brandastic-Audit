@@ -4,7 +4,14 @@
   var reportEl = document.getElementById("scoreReport");
   var submitBtn = document.getElementById("scoreSubmit");
   var sampleBtn = document.getElementById("showSampleReport");
-  if (!form || !statusEl || !reportEl) return;
+  var scoreLive = document.getElementById("scoreLive");
+  var heroCard = document.querySelector(".hero-form .form-card");
+  var auditCard = document.getElementById("fullAuditCard");
+  var auditSection = document.getElementById("full-audit");
+  var heroLead = document.querySelector(".hero-lead");
+  var navCta = document.querySelector(".nav-cta");
+  var mobileCta = document.getElementById("mobileCta");
+  var checkedEngines = [];
 
   var sampleReport = {
     sample: true,
@@ -12,6 +19,7 @@
     score: 33,
     mentions: 6,
     asked: 18,
+    checkedEngines: ["chatgpt", "gemini", "perplexity"],
     engines: [
       { engine: "chatgpt", asked: 6, mentions: 2, score: 33 },
       { engine: "gemini", asked: 6, mentions: 2, score: 33 },
@@ -36,9 +44,59 @@
     ]
   };
 
-  function setStatus(text, isError) {
-    statusEl.textContent = text;
-    statusEl.classList.toggle("is-error", Boolean(isError));
+  function engineLabel(engine) {
+    if (engine === "chatgpt") return "ChatGPT";
+    if (engine === "gemini") return "Gemini";
+    if (engine === "perplexity") return "Perplexity";
+    return engine;
+  }
+
+  function engineList(engines) {
+    var labels = (engines || []).map(engineLabel);
+    if (!labels.length) return "the available AI assistants";
+    if (labels.length === 1) return labels[0];
+    if (labels.length === 2) return labels[0] + " and " + labels[1];
+    return labels.slice(0, -1).join(", ") + ", and " + labels[labels.length - 1];
+  }
+
+  function showAuditFallback() {
+    if (scoreLive) scoreLive.hidden = true;
+    if (auditCard && heroCard && auditCard.parentNode !== heroCard) heroCard.appendChild(auditCard);
+    if (auditSection) auditSection.hidden = true;
+    if (heroLead) {
+      heroLead.textContent = "Request a free marketing audit. We’ll review SEO, paid media, conversion, and AI visibility, then show where growth is getting stuck.";
+    }
+    if (navCta) navCta.textContent = "Request Audit";
+    if (mobileCta) mobileCta.textContent = "Request My Free Audit →";
+  }
+
+  function showScoreOffer(engines) {
+    checkedEngines = engines || [];
+    if (auditCard && auditSection) {
+      var mount = auditSection.querySelector(".section-inner") || auditSection;
+      if (auditCard.parentNode !== mount) mount.appendChild(auditCard);
+      auditSection.hidden = false;
+    }
+    if (scoreLive) scoreLive.hidden = false;
+    if (heroLead) {
+      heroLead.textContent = "Get a free AI visibility score. Enter a name, city, and category. In about 1–3 minutes you’ll see how often " +
+        engineList(checkedEngines) + " recommend you for local family questions, which competitors they name, and three fixes you can use.";
+    }
+    if (navCta) navCta.textContent = "Get AI Score";
+    if (mobileCta) mobileCta.textContent = "Get my AI visibility score →";
+    var intro = document.getElementById("scoreIntro");
+    if (intro) {
+      intro.textContent = "For schools, senior living communities, and local businesses. This check uses " + engineList(checkedEngines) + ".";
+    }
+  }
+
+  showAuditFallback();
+
+  if (!form || !statusEl || !reportEl) return;
+
+  function setStatus(text) {
+    statusEl.textContent = text || "";
+    statusEl.classList.remove("is-error");
   }
 
   function escapeHtml(value) {
@@ -47,13 +105,6 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
-  }
-
-  function engineLabel(engine) {
-    if (engine === "chatgpt") return "ChatGPT";
-    if (engine === "gemini") return "Gemini";
-    if (engine === "perplexity") return "Perplexity";
-    return engine;
   }
 
   function renderReport(report, jobId) {
@@ -73,11 +124,13 @@
     var questions = (report.questions || []).map(function (q) {
       return "<li>" + escapeHtml(q) + "</li>";
     }).join("");
+    var checked = report.checkedEngines || (report.engines || []).map(function (row) { return row.engine; });
 
     reportEl.innerHTML =
       (report.sample ? '<div class="sample-banner">Sample report — not a live check</div>' : "") +
       "<div class=\"ai-meter\">" + escapeHtml(String(report.score)) + "<span style=\"font-size:1rem\">/100</span></div>" +
-      "<p style=\"color:var(--text2);font-size:0.88rem\">" + escapeHtml(report.business.name) + " was named in " +
+      "<p style=\"color:var(--text2);font-size:0.88rem\">Checked " + escapeHtml(engineList(checked)) + ". " +
+      escapeHtml(report.business.name) + " was named in " +
       escapeHtml(String(report.mentions)) + " of " + escapeHtml(String(report.asked)) + " AI answers for local family questions in " +
       escapeHtml(report.business.city) + ".</p>" +
       '<div class="engine-row">' + engines + "</div>" +
@@ -115,10 +168,8 @@
         }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
           .then(function (result) {
             leadStatus.textContent = result.ok ? "Saved. We’ll keep this score on file." : (result.data.error || "Could not save that email.");
-            leadStatus.classList.toggle("is-error", !result.ok);
           }).catch(function () {
             leadStatus.textContent = "Could not save that email. You can still book a strategy call.";
-            leadStatus.classList.add("is-error");
           });
       });
     }
@@ -128,7 +179,7 @@
     fetch("/api/ai-visibility/status?jobId=" + encodeURIComponent(jobId))
       .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
       .then(function (result) {
-        if (!result.ok) throw new Error(result.data.error || "Could not read check status.");
+        if (!result.ok) throw new Error("status");
         if (result.data.status === "complete" && result.data.report) {
           setStatus("Score ready.");
           submitBtn.disabled = false;
@@ -136,18 +187,28 @@
           return;
         }
         if (result.data.status === "error") {
-          throw new Error(result.data.error || "The check failed.");
+          if (result.data.code === "UNAVAILABLE" || result.data.code === "KILL_SWITCH") {
+            showAuditFallback();
+            return;
+          }
+          setStatus(result.data.error || "The check could not be completed. Request a full audit instead.");
+          submitBtn.disabled = false;
+          return;
         }
         var progress = result.data.progress || {};
         var elapsed = Math.round((Date.now() - started) / 1000);
-        setStatus("Checking ChatGPT, Gemini, and Perplexity… " +
+        setStatus("Checking " + engineList(checkedEngines) + "… " +
           (progress.total ? progress.completed + " of " + progress.total + " answers. " : "") +
           elapsed + "s elapsed.");
-        if (Date.now() - started > 180000) throw new Error("This check is taking longer than 3 minutes. Try again in a bit.");
+        if (Date.now() - started > 180000) {
+          setStatus("This check is taking longer than 3 minutes. Try again, or request a full audit.");
+          submitBtn.disabled = false;
+          return;
+        }
         setTimeout(function () { poll(jobId, started); }, 2000);
       })
-      .catch(function (error) {
-        setStatus(error.message || "The check failed.", true);
+      .catch(function () {
+        setStatus("The check could not be completed. Request a full audit instead.");
         submitBtn.disabled = false;
       });
   }
@@ -169,8 +230,12 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
-    }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, status: res.status, data: data }; }); })
+    }).then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
       .then(function (result) {
+        if (result.data.unavailable || result.data.code === "UNAVAILABLE" || result.data.code === "KILL_SWITCH") {
+          showAuditFallback();
+          return;
+        }
         if (result.data.cached && result.data.report) {
           setStatus("Loaded a recent cached score for this lookup.");
           submitBtn.disabled = false;
@@ -178,14 +243,15 @@
           return;
         }
         if (!result.ok) {
-          var extra = result.data.missing && result.data.missing.length ? " Missing: " + result.data.missing.join(", ") + "." : "";
-          throw new Error((result.data.error || "Could not start the check.") + extra);
+          setStatus(result.data.error || "The check could not be started. Request a full audit instead.");
+          submitBtn.disabled = false;
+          return;
         }
         setStatus("Live check started. This usually takes 1–3 minutes.");
         poll(result.data.jobId, Date.now());
       })
-      .catch(function (error) {
-        setStatus(error.message || "Could not start the check.", true);
+      .catch(function () {
+        setStatus("The check could not be started. Request a full audit instead.");
         submitBtn.disabled = false;
       });
   });
@@ -198,13 +264,9 @@
   }
 
   fetch("/api/ai-visibility/config").then(function (res) { return res.json(); }).then(function (cfg) {
-    if (cfg.killSwitch) {
-      setStatus("Instant checks are paused. Request a full audit or book a strategy call.", true);
-      submitBtn.disabled = true;
-    } else if (!cfg.ready) {
-      setStatus("Live checks need API keys in Netlify: OPENAI_API_KEY, GEMINI_API_KEY, and PERPLEXITY_API_KEY. You can still view the labeled sample report.");
-    }
+    if (cfg && cfg.ready) showScoreOffer(cfg.checkedEngines || []);
+    else showAuditFallback();
   }).catch(function () {
-    setStatus("The score service is not reachable from this page yet. After deploy, add the API keys in Netlify.");
+    showAuditFallback();
   });
 })();

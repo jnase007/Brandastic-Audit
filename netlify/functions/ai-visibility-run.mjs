@@ -43,8 +43,10 @@ export default async (req) => {
   } catch (error) {
     const failed = (await readJson(`job:${jobId}`)) || job;
     failed.status = "error";
-    failed.error = String(error.message || error).slice(0, 300);
     failed.code = error.code || "CHECK_FAILED";
+    failed.error = failed.code === "UNAVAILABLE" || failed.code === "KILL_SWITCH"
+      ? ""
+      : "The check could not be completed. Request a full audit instead.";
     await writeJson(`job:${jobId}`, failed);
   }
 

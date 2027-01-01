@@ -1,4 +1,4 @@
-import { mentionsBrand, questionsFor, validateInput } from "../netlify/functions/lib/visibility.mjs";
+import { engineStatus, mentionsBrand, questionsFor, validateInput } from "../netlify/functions/lib/visibility.mjs";
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -19,5 +19,8 @@ assert(bad.error, "short name should fail");
 
 const good = validateInput({ name: "Harbor Day School", city: "Irvine", category: "Private school", website: "harborday.example" });
 assert(good.input.website === "https://harborday.example", "website should be normalized");
+
+const none = engineStatus();
+assert(none.perplexity === false, "perplexity stays off without its key");
 
 console.log("visibility helpers ok");

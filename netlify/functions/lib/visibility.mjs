@@ -5,15 +5,27 @@ import { GoogleGenAI } from "@google/genai";
 const STORE = "ai-visibility";
 
 export function env(name, fallback = "") {
+  const values = [];
   try {
     if (typeof Netlify !== "undefined" && Netlify.env?.get) {
-      const value = Netlify.env.get(name);
-      if (value != null && value !== "") return value;
+      values.push(Netlify.env.get(name));
     }
   } catch {
     // Local node tests do not have the Netlify global.
   }
-  return process.env[name] || fallback;
+  values.push(process.env[name]);
+  for (const value of values) {
+    if (value != null && String(value).trim() !== "") return String(value);
+  }
+  return fallback;
+}
+
+function present(name) {
+  return Boolean(String(env(name, "")).trim());
+}
+
+export function gatewayAvailable() {
+  return present("NETLIFY_AI_GATEWAY_KEY") && present("NETLIFY_AI_GATEWAY_URL");
 }
 
 export function numEnv(name, fallback) {
@@ -72,20 +84,27 @@ export function normalizeKey(parts) {
 }
 
 export function engineStatus() {
-  const openai = Boolean(env("OPENAI_API_KEY") || env("OPENAI_BASE_URL"));
-  const gemini = Boolean(env("GEMINI_API_KEY") || env("GOOGLE_API_KEY") || env("GOOGLE_GEMINI_BASE_URL"));
-  const perplexity = Boolean(env("PERPLEXITY_API_KEY"));
+  const gateway = gatewayAvailable();
+  const chatgpt = present("OPENAI_API_KEY") || present("OPENAI_BASE_URL") || gateway;
+  const gemini =
+    present("GEMINI_API_KEY") ||
+    present("GOOGLE_API_KEY") ||
+    present("GOOGLE_GEMINI_BASE_URL") ||
+    (gateway && !present("GOOGLE_VERTEX_BASE_URL"));
+  const perplexity = present("PERPLEXITY_API_KEY");
+  const checked = ["chatgpt", "gemini", "perplexity"].filter((engine) => ({ chatgpt, gemini, perplexity })[engine]);
   return {
-    chatgpt: openai,
+    chatgpt,
     gemini,
     perplexity,
-    any: openai || gemini || perplexity,
-    missing: [
-      !openai ? "OPENAI_API_KEY" : null,
-      !gemini ? "GEMINI_API_KEY" : null,
-      !perplexity ? "PERPLEXITY_API_KEY" : null,
-    ].filter(Boolean),
+    any: chatgpt || gemini || perplexity,
+    checked,
+    gateway,
   };
+}
+
+export function scoreReady() {
+  return engineStatus().any && !killSwitchOn();
 }
 
 export function questionsFor(category, city) {
@@ -227,7 +246,7 @@ function estimateCost(engine, usage = {}) {
 
 async function askChatGpt(prompt) {
   const client = new OpenAI();
-  const model = env("OPENAI_VISIBILITY_MODEL", "gpt-4.1-mini");
+  const model = env("OPENAI_VISIBILITY_MODEL", "gpt-5.4-mini");
   const response = await client.responses.create({
     model,
     tools: [{ type: "web_search" }],
@@ -259,7 +278,7 @@ async function askChatGpt(prompt) {
 async function askGemini(prompt) {
   const apiKey = env("GEMINI_API_KEY") || env("GOOGLE_API_KEY");
   const ai = apiKey ? new GoogleGenAI({ apiKey }) : new GoogleGenAI({});
-  const model = env("GEMINI_VISIBILITY_MODEL", "gemini-2.5-flash");
+  const model = env("GEMINI_VISIBILITY_MODEL", "gemini-3.5-flash");
   const result = await ai.models.generateContent({
     model,
     contents: prompt,
@@ -402,7 +421,7 @@ export async function addDailySpend(usd) {
 }
 
 export function cacheKey(input) {
-  return `cache:${normalizeKey([input.name, input.city, input.category, input.website || ""])}`;
+  return `cache:${normalizeKey([input.name, input.city, input.category, input.website || "", engineStatus().checked.join("-")])}`;
 }
 
 export async function readCache(input) {
@@ -463,8 +482,8 @@ export async function runVisibilityCheck(input, onProgress) {
   const enginesAvailable = engineStatus();
   const engines = ["chatgpt", "gemini", "perplexity"].filter((engine) => enginesAvailable[engine]);
   if (!engines.length) {
-    const error = new Error("No live AI engine keys are configured.");
-    error.code = "NO_KEYS";
+    const error = new Error("No AI engine is available for this check.");
+    error.code = "UNAVAILABLE";
     throw error;
   }
 
@@ -585,6 +604,7 @@ export async function runVisibilityCheck(input, onProgress) {
     asked: scored.length,
     questions,
     engines: engineSummary,
+    checkedEngines: engines,
     unavailableEngines: ["chatgpt", "gemini", "perplexity"].filter((engine) => !enginesAvailable[engine]),
     competitors,
     sources,

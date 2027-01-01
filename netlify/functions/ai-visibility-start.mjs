@@ -15,7 +15,7 @@ import {
 export default async (req, context) => {
   if (req.method !== "POST") return json({ error: "POST required" }, 405);
   if (killSwitchOn()) {
-    return json({ error: "Instant AI visibility checks are paused. Request a full audit instead.", code: "KILL_SWITCH" }, 503);
+    return json({ unavailable: true, code: "KILL_SWITCH" }, 503);
   }
 
   let body;
@@ -31,14 +31,7 @@ export default async (req, context) => {
 
   const engines = engineStatus();
   if (!engines.any) {
-    return json(
-      {
-        error: "Live AI checks are not configured yet. Add the listed API keys in Netlify, then retry.",
-        code: "NO_KEYS",
-        missing: engines.missing,
-      },
-      503
-    );
+    return json({ unavailable: true, code: "UNAVAILABLE" }, 503);
   }
 
   const ip = clientIp(req, context);
