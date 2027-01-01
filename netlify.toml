@@ -1,5 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   publish = "."
+  command = "npm install"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[redirects]]
   from = "/gameplan_marketing"
@@ -146,6 +153,12 @@
   from = "/"
   to = "/index.html"
   status = 200
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/index.html"
+  status = 404
   force = true
 
 [[headers]]

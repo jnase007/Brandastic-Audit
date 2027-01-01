@@ -37,8 +37,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#F5F3EF;--card:#ffffff;--card-border:rgba(25,31,36,0.1);--text:#191F24;--text2:rgba(25,31,36,0.7);--muted:rgba(25,31,36,0.35);--accent:#40B4E5;--purple:#CC22FF;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b}
-[data-theme="dark"]{--bg:#0a0e1a;--card:rgba(255,255,255,0.05);--card-border:rgba(255,255,255,0.08);--text:#fff;--text2:rgba(255,255,255,0.7);--muted:rgba(255,255,255,0.4)}
+:root{--bg:#F5F3EF;--card:#ffffff;--card-border:rgba(25,31,36,0.1);--text:#191F24;--text2:rgba(25,31,36,0.78);--muted:rgba(25,31,36,0.62);--accent:#1d6f99;--purple:#CC22FF;--green:#22c55e;--red:#ef4444;--yellow:#f59e0b}
+[data-theme="dark"]{--bg:#0a0e1a;--card:rgba(255,255,255,0.05);--card-border:rgba(255,255,255,0.08);--text:#fff;--text2:rgba(255,255,255,0.78);--muted:rgba(255,255,255,0.68);--accent:#7DD3FC}
 html{scroll-behavior:smooth}body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;transition:background-color 0.3s ease,color 0.3s ease}
 a{color:var(--accent);text-decoration:none}
 
@@ -68,6 +68,7 @@ a{color:var(--accent);text-decoration:none}
 .hero-copy .hero-proof{margin:0;font-size:1.14rem;color:var(--text2);font-weight:700;text-align:left;letter-spacing:0.02em}
 .hero-form{width:100%;scroll-margin-top:84px}
 .hero-form .form-card{margin:0;max-width:none;height:100%;padding:1.55rem 1.6rem 1.45rem;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.hero-form .form-card .form-card{padding:0;border:none;box-shadow:none;background:transparent;height:auto}
 .hero-form .form-card h2{font-size:1.38rem;text-align:left;margin-bottom:0.35rem}
 .hero-form .form-card > p{text-align:left;margin-bottom:0.9rem;font-size:0.8rem;line-height:1.5}
 .hero-form #auditForm{min-height:0;flex:1;display:flex;flex-direction:column}
@@ -154,6 +155,8 @@ a{color:var(--accent);text-decoration:none}
 
 /* FORM */
 .form-section{background:linear-gradient(135deg,rgba(64,180,229,0.06),rgba(204,34,255,0.06));border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);padding:5rem 2rem;position:relative;z-index:3}
+.form-section .form-row{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem}
+@media(max-width:768px){.form-section .form-row{grid-template-columns:1fr}}
 .form-card{max-width:600px;margin:0 auto;background:var(--card);border:1px solid var(--card-border);border-radius:20px;padding:2.5rem}
 .form-card h2{font-size:1.8rem;font-weight:900;margin-bottom:0.5rem;text-align:center}
 .form-card p{text-align:center;color:var(--text2);margin-bottom:2rem}
@@ -163,7 +166,39 @@ a{color:var(--accent);text-decoration:none}
 .form-group input::placeholder,.form-group textarea::placeholder{color:rgba(255,255,255,0.45)}
 .form-group select{color:#fff}
 .form-group select option{color:#111;background:#fff}
-.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,0.09)}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:2px solid #1d6f99;outline-offset:2px;border-color:#1d6f99;background:rgba(255,255,255,0.09)}
+.form-submit:focus-visible,.nav-cta:focus-visible,.hero-cta:focus-visible,.theme-toggle:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #1d6f99;outline-offset:3px}
+.nav-cta:hover,.form-submit:hover{filter:brightness(1.08)}
+.score-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-card p.ai-score-status{margin-top:0.8rem;font-size:0.82rem;color:var(--text2);line-height:1.5;text-align:left}
+[data-theme="light"] .hero .form-card p.ai-score-status{color:rgba(25,31,36,0.78)!important;text-align:left}
+.form-card p.ai-score-status.is-error,
+[data-theme="light"] .hero .form-card p.ai-score-status.is-error,
+[data-theme="light"] .form-card p.ai-score-status.is-error{color:#9f1239!important;font-weight:700;text-align:left}
+[data-theme="dark"] .form-card p.ai-score-status.is-error{color:#fda4af!important}
+.hero-form a,.form-card a{color:#1d6f99}
+[data-theme="dark"] .hero-form a,[data-theme="dark"] .form-card a{color:#7DD3FC}
+.case-stats{display:flex;gap:1rem;flex-wrap:wrap}
+.case-stats > div{min-width:0}
+.ai-report{display:none;margin-top:1.2rem;text-align:left}
+.ai-report.is-visible{display:block}
+.ai-report h3{font-size:1.05rem;margin:1rem 0 0.4rem}
+.ai-report ul{padding-left:1.1rem;color:var(--text2);font-size:0.88rem}
+.ai-report li{margin:0.3rem 0}
+.ai-meter{font-size:2.4rem;font-weight:900;letter-spacing:-0.04em;background:linear-gradient(135deg,#40B4E5,#CC22FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sample-banner{display:inline-block;margin-bottom:0.6rem;padding:4px 10px;border-radius:999px;border:1px solid rgba(25,31,36,0.16);font-size:0.72rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:var(--text)}
+[data-theme="dark"] .sample-banner{border-color:rgba(255,255,255,0.2);color:#fff}
+.engine-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.5rem;margin:0.7rem 0}
+.engine-chip{border:1px solid var(--card-border);border-radius:10px;padding:0.55rem 0.6rem;font-size:0.75rem;color:var(--text2)}
+.engine-chip b{display:block;color:var(--text);font-size:0.9rem}
+.lead-box{margin-top:1rem;padding-top:0.9rem;border-top:1px solid var(--card-border)}
+.cta-row{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.8rem}
+.cta-row a{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:10px;font-weight:700;font-size:0.85rem}
+.cta-row a.primary{background:linear-gradient(135deg,#40B4E5,#CC22FF);color:#fff}
+.cta-row a.secondary{border:1px solid var(--card-border);color:var(--text)}
+.cta-row a.secondary:hover{border-color:#1d6f99;color:#1d6f99}
+[data-theme="dark"] .cta-row a.secondary:hover{color:#7DD3FC;border-color:#7DD3FC}
+@media(max-width:768px){.engine-row{grid-template-columns:1fr}}
 .form-submit{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,#40B4E5,#CC22FF);color:#fff;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;transition:transform 0.2s}
 .form-submit:hover{transform:translateY(-1px)}.form-submit{animation:ctaGlow 2.5s ease-in-out infinite}
 
@@ -213,6 +248,7 @@ a{color:var(--accent);text-decoration:none}
   .features{grid-template-columns:1fr}
   .models{grid-template-columns:1fr}
   .cases{grid-template-columns:1fr!important}
+  .cases .case-stats{gap:0.75rem}
   .cases div[style*="display:flex"][style*="gap:2rem"]{gap:0.75rem!important;flex-wrap:wrap}
   .case-stat{font-size:1.5rem!important}
   .stats-bar{gap:1.5rem;padding:2rem 1rem}
@@ -439,7 +475,8 @@ a{color:var(--accent);text-decoration:none}
     <a href="#audit">Services</a>
     <a href="#models">How We Work</a>
     <a href="#results">Results</a>
-    <a href="#form" class="nav-cta">Start Your Audit</a>
+    <a href="#form" class="nav-cta">Request Audit</a>
+    <a href="tel:9496172731">(949) 617-2731</a>
     <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme">
       <span class="icon-sun">☀️</span>
       <span class="icon-moon">🌙</span>
@@ -456,15 +493,59 @@ a{color:var(--accent);text-decoration:none}
   <div class="particles" id="particles"></div>
   <div class="hero-grid">
     <div class="hero-copy">
-      <h1>Uncover What's<br><span class="gradient">Costing You <span id="rotatingWord" style="display:inline-block;min-width:7.5ch;text-align:left;background:linear-gradient(135deg,#40B4E5,#CC22FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;border-bottom:4px solid #CC22FF;padding-bottom:2px;box-sizing:content-box">Profit</span></span></h1>
-      <p class="hero-lead">Premium digital marketing audits. Deep analysis. Actionable strategy. Real results. Get a personalized audit and see exactly where your growth opportunities are.</p>
-      <p class="hero-proof">Powering growth for 450+ brands since 2010</p>
+      <h1>See if AI recommends<br><span class="gradient">your <span id="rotatingWord" style="display:inline-block;min-width:7.5ch;text-align:left;background:linear-gradient(135deg,#40B4E5,#CC22FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;border-bottom:4px solid #CC22FF;padding-bottom:2px;box-sizing:content-box">school</span></span></h1>
+      <p class="hero-lead">Request a free marketing audit. We’ll review SEO, paid media, conversion, and AI visibility, then show where growth is getting stuck.</p>
+      <p class="hero-proof">Serving 450+ brands over 16 years · Costa Mesa HQ</p>
     </div>
     <div class="hero-form" id="form">
       <div class="form-card">
-        <div id="formLive">
-        <h2 style="font-size:1.25rem;font-weight:900;margin-bottom:0.4rem;text-align:left;color:var(--text)">Get Your Free Audit</h2>
-        <p style="text-align:left;color:var(--muted);font-size:0.7rem;margin-bottom:0.55rem;line-height:1.4">For U.S. businesses doing $1M+ in annual revenue. Personalized marketing audit at no cost.</p>
+        <div id="scoreLive" hidden>
+        <h2 style="font-size:1.25rem;font-weight:900;margin-bottom:0.4rem;text-align:left;color:var(--text)">Get your free AI visibility score</h2>
+        <p id="scoreIntro" style="text-align:left;color:var(--text2);font-size:0.82rem;margin-bottom:0.55rem;line-height:1.45">For schools, senior living communities, and local businesses.</p>
+        <form id="scoreForm" class="score-form" onsubmit="return false;">
+          <div class="hp" aria-hidden="true">
+            <label for="score-hp">Leave blank</label>
+            <input id="score-hp" type="text" name="company_website_confirm" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label for="score-name">Business, school, or community name *</label>
+            <input id="score-name" type="text" name="name" required placeholder="Harbor Day School" autocomplete="organization">
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="score-city">City *</label>
+              <input id="score-city" type="text" name="city" required placeholder="Irvine" autocomplete="address-level2">
+            </div>
+            <div class="form-group">
+              <label for="score-category">Category *</label>
+              <input id="score-category" type="text" name="category" required placeholder="Private school" list="score-categories">
+              <datalist id="score-categories">
+                <option value="Private school"></option>
+                <option value="Charter school"></option>
+                <option value="Preschool"></option>
+                <option value="Senior living"></option>
+                <option value="Assisted living"></option>
+                <option value="Memory care"></option>
+                <option value="Dental practice"></option>
+                <option value="Local business"></option>
+              </datalist>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="score-website">Website <span style="font-weight:500;text-transform:none;letter-spacing:0;opacity:0.75">(optional)</span></label>
+            <input id="score-website" type="text" name="website" placeholder="yourschool.org" autocomplete="url">
+          </div>
+          <button type="submit" class="form-submit" id="scoreSubmit">Get my AI visibility score →</button>
+          <p class="ai-score-status" id="scoreStatus">Takes about 1–3 minutes. We ask real local questions and compare the names AI recommends.</p>
+        </form>
+        <div class="ai-report" id="scoreReport" aria-live="polite"></div>
+        <p style="margin-top:0.9rem"><a href="#full-audit" style="font-size:0.8rem;font-weight:700">Prefer a full marketing audit? Request one here.</a></p>
+        <p style="margin-top:0.45rem"><button type="button" id="showSampleReport" style="background:none;border:none;padding:0;color:var(--accent);font:inherit;font-size:0.8rem;font-weight:700;cursor:pointer">View a labeled sample report</button></p>
+        </div>
+        <div class="form-card" id="fullAuditCard">
+      <div id="formLive">
+        <h2>Request the full AI visibility audit</h2>
+        <p>We’ll review SEO, paid media, conversion, and AI visibility, then give you a prioritized plan.</p>
         <form id="auditForm" name="audit-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitAudit(event)">
           <input type="hidden" name="form-name" value="audit-request">
           <input type="hidden" name="utm_source" id="utm_source">
@@ -482,27 +563,27 @@ a{color:var(--accent);text-decoration:none}
           <div class="form-row">
             <div class="form-group">
               <label for="audit-name">Name *</label>
-              <input id="audit-name" type="text" name="name" required placeholder="Name" autocomplete="name" aria-label="Name">
+              <input id="audit-name" type="text" name="name" required placeholder="Name" autocomplete="name">
             </div>
             <div class="form-group">
               <label for="audit-email">Email *</label>
-              <input id="audit-email" type="email" name="email" required placeholder="Email" autocomplete="email" aria-label="Email">
+              <input id="audit-email" type="email" name="email" required placeholder="Email" autocomplete="email">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="audit-phone">Phone *</label>
-              <input id="audit-phone" type="tel" name="phone" required placeholder="Phone" autocomplete="tel" aria-label="Phone">
+              <input id="audit-phone" type="tel" name="phone" required placeholder="Your phone" autocomplete="tel">
             </div>
             <div class="form-group">
               <label for="audit-website">Company website *</label>
-              <input id="audit-website" type="text" name="website" required placeholder="company.com" aria-label="Company website">
+              <input id="audit-website" type="text" name="website" required placeholder="company.com">
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label for="audit-budget">Monthly Budget *</label>
-              <select id="audit-budget" name="budget" required aria-label="Monthly Budget">
+              <select id="audit-budget" name="budget" required>
                 <option value="">- Please Select -</option>
                 <option value="<3k">Less than $3k per month</option>
                 <option value="3-10k">$3k - $10k per month</option>
@@ -512,34 +593,35 @@ a{color:var(--accent);text-decoration:none}
             </div>
             <div class="form-group">
               <label for="audit-interest">Biggest marketing pain point *</label>
-              <select id="audit-interest" name="interest" required aria-label="Biggest marketing pain point" onchange="document.getElementById('otherField').style.display=this.value==='other'?'block':'none'">
-              <option value="">Select one...</option>
-              <option value="seo">SEO & Organic Growth</option>
-              <option value="ppc">Google Ads / PPC</option>
-              <option value="social">Social Media & Meta Ads</option>
-              <option value="ecommerce">E-Commerce / Shopping</option>
-              <option value="other">Other</option>
-            </select>
+              <select id="audit-interest" name="interest" required onchange="document.getElementById('otherField').style.display=this.value==='other'?'block':'none'">
+                <option value="">Select one...</option>
+                <option value="seo">SEO & Organic Growth</option>
+                <option value="ppc">Google Ads / PPC</option>
+                <option value="social">Social Media & Meta Ads</option>
+                <option value="ai">AI visibility</option>
+                <option value="other">Other</option>
+              </select>
             </div>
           </div>
           <div class="form-group" id="otherField" style="display:none">
             <label for="audit-other">Tell us more</label>
-            <textarea id="audit-other" name="other_detail" rows="2" placeholder="Tell us more" aria-label="Tell us more"></textarea>
+            <textarea id="audit-other" name="other_detail" rows="2" placeholder="Tell us more"></textarea>
           </div>
           <div class="form-group notes-field">
             <label for="audit-message">Anything else you'd like us to know? <span style="font-weight:500;text-transform:none;letter-spacing:0;opacity:0.75">(optional)</span></label>
-            <textarea id="audit-message" name="message" rows="2" placeholder="Anything else (optional)" aria-label="Anything else you would like us to know"></textarea>
+            <textarea id="audit-message" name="message" rows="2" placeholder="Anything else (optional)"></textarea>
           </div>
           <button type="submit" class="form-submit">Request My Free Audit →</button>
         </form>
-        </div>
-        <div id="thankYou" hidden>
-          <div class="thank-kicker">Request received</div>
-          <h2>Thank you.</h2>
-          <p>We’ll audit your site and the online marketing we can see so far with the data we have.</p>
-          <p>If we have questions, we’ll reach out — and we’ll likely set up a meeting on next steps.</p>
-          <p class="thank-note">We look forward to connecting.</p>
-        </div>
+      </div>
+      <div id="thankYou" hidden>
+        <div class="thank-kicker">Request received</div>
+        <h2>Thank you.</h2>
+        <p>We’ll audit your site and the online marketing we can see so far with the data we have.</p>
+        <p>If we have questions, we’ll reach out — and we’ll likely set up a meeting on next steps.</p>
+        <p class="thank-note">We look forward to connecting.</p>
+      </div>
+    </div>
       </div>
     </div>
   </div>
@@ -588,7 +670,7 @@ a{color:var(--accent);text-decoration:none}
       <div class="feature">
         <div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4c0 1.5-.8 2.8-2 3.5v1l3 1.5c1.2.6 2 1.8 2 3.2V18H5v-2.8c0-1.4.8-2.6 2-3.2l3-1.5v-1A4 4 0 0 1 8 6a4 4 0 0 1 4-4z"/><circle cx="12" cy="6" r="1.5"/><path d="M8 22l2-2 2 2 2-2 2 2"/></svg></div>
         <h3>AI Visibility Audit</h3>
-        <p>See how your brand appears in AI tools like ChatGPT, Gemini, and Perplexity — and how to get recommended.</p>
+        <p>See how ChatGPT, Gemini, and Perplexity talk about your brand, and what would help them recommend you. Brandastic builds and markets WordPress sites.</p>
       </div>
       <div class="feature">
         <div class="feature-icon"><img src="images/icons/pillar-02.svg" style="width:24px;height:24px;filter:brightness(0) invert(1)" alt=""></div>
@@ -670,9 +752,9 @@ a{color:var(--accent);text-decoration:none}
 
 <!-- STATS -->
 <div class="stats-bar">
-  <div class="stat"><div class="stat-num" data-count="15">15+</div><div class="stat-label">Years in Business</div></div>
-  <div class="stat"><div class="stat-num count-up" data-target="450" data-suffix="+">0</div><div class="stat-label">Clients Served</div></div>
-  <div class="stat"><div class="stat-num count-up" data-target="92" data-suffix="%">0</div><div class="stat-label">Client Retention</div></div>
+  <div class="stat"><div class="stat-num">16</div><div class="stat-label">Years in Business</div></div>
+  <div class="stat"><div class="stat-num count-up" data-target="450" data-suffix="+">450+</div><div class="stat-label">Brands Served</div></div>
+  <div class="stat"><div class="stat-num">Costa Mesa</div><div class="stat-label">Headquarters</div></div>
   <div class="stat"><div class="stat-num">5.0★</div><div class="stat-label">40+ Google Reviews</div></div>
 </div>
 
@@ -682,13 +764,13 @@ a{color:var(--accent);text-decoration:none}
     <div class="section-badge">Proven Results</div>
     <h2>Sparked By Creativity, Fueled By Results</h2>
     <p class="sub">Real results from real clients.</p>
-    <div class="cases" style="grid-template-columns:repeat(4,1fr)">
+    <div class="cases" style="grid-template-columns:repeat(2,minmax(0,1fr))">
       <div class="case" style="padding:0;overflow:hidden">
         <img src="https://brandastic.com/wp-content/uploads/2026/03/product_03.jpg" style="width:100%;height:200px;object-fit:cover;display:block" alt="RICOH">
         <div style="padding:1.5rem">
           <a href="https://brandastic.com/portfolio/ricoh/" target="_blank" style="color:var(--text);text-decoration:none"><h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.25rem">RICOH</h3></a>
           <div class="case-tag" style="margin-bottom:1rem">SEARCH ENGINE MARKETING</div>
-          <div style="display:flex;gap:2rem">
+          <div class="case-stats">
             <div><div class="case-stat">120x</div><div class="case-stat-label">ROAS</div></div>
             <div><div class="case-stat">3,550</div><div class="case-stat-label">Leads / 30 Days</div></div>
           </div>
@@ -699,8 +781,8 @@ a{color:var(--accent);text-decoration:none}
         <div style="padding:1.5rem">
           <a href="https://brandastic.com/portfolio/orangetheory-fitness/" target="_blank" style="color:var(--text);text-decoration:none"><h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.25rem">ORANGETHEORY</h3></a>
           <div class="case-tag" style="margin-bottom:1rem">SOCIAL MEDIA</div>
-          <div style="display:flex;gap:2rem">
-            <div><div class="case-stat">800%</div><div class="case-stat-label">CPL Decrease</div></div>
+          <div class="case-stats">
+            <div><div class="case-stat">75%</div><div class="case-stat-label">Lower cost per lead</div></div>
             <div><div class="case-stat">50</div><div class="case-stat-label">Locations</div></div>
             <div><div class="case-stat">400+</div><div class="case-stat-label">Ads / Month</div></div>
           </div>
@@ -711,7 +793,7 @@ a{color:var(--accent);text-decoration:none}
         <div style="padding:1.5rem">
           <a href="https://brandastic.com/portfolio/kingston-hyperx/" target="_blank" style="color:var(--text);text-decoration:none"><h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.25rem">HYPERX</h3></a>
           <div class="case-tag" style="margin-bottom:1rem">CONVERSION RATE OPTIMIZATION</div>
-          <div style="display:flex;gap:2rem">
+          <div class="case-stats">
             <div><div class="case-stat">$100M</div><div class="case-stat-label">Annual Sales</div></div>
             <div><div class="case-stat">10+</div><div class="case-stat-label">LP A/B Tests</div></div>
           </div>
@@ -722,7 +804,7 @@ a{color:var(--accent);text-decoration:none}
         <div style="padding:1.5rem">
           <a href="https://brandastic.com/portfolio/kia/" target="_blank" style="color:var(--text);text-decoration:none"><h3 style="font-size:1.2rem;font-weight:800;margin-bottom:0.25rem">KIA MOTORS</h3></a>
           <div class="case-tag" style="margin-bottom:1rem">SEARCH ENGINE OPTIMIZATION</div>
-          <div style="display:flex;gap:2rem">
+          <div class="case-stats">
             <div><div class="case-stat">140%</div><div class="case-stat-label">Organic Users</div></div>
             <div><div class="case-stat">720%</div><div class="case-stat-label">Organic Clicks</div></div>
             <div><div class="case-stat">3,590%</div><div class="case-stat-label">Dealer Requests</div></div>
@@ -778,8 +860,12 @@ a{color:var(--accent);text-decoration:none}
       <p style="font-size:0.8rem;color:rgba(64,180,229,0.8);margin-top:0.5rem;text-align:center">— Cinthya Baez</p>
     </div>
   </div>
-  <a href="https://shorturl.at/wViCP" target="_blank" style="font-size:0.8rem;color:var(--accent);font-weight:600">40+ Five-Star Reviews on Google →</a>
+  <a href="https://www.google.com/maps/search/?api=1&query=Brandastic+3525+Hyland+Ave+Suite+235+Costa+Mesa+CA" target="_blank" rel="noopener" style="font-size:0.8rem;color:var(--accent);font-weight:600">40+ Five-Star Reviews on Google →</a>
 </div>
+
+<section class="section form-section" id="full-audit" hidden>
+  <div class="section-inner"></div>
+</section>
 
 <!-- FAQ -->
 <section class="section" style="position:relative;z-index:3;background:var(--bg)">
@@ -836,7 +922,7 @@ a{color:var(--accent);text-decoration:none}
     <div style="margin:1.5rem 0">
       <a href="/portal" style="display:inline-flex;align-items:center;gap:6px;padding:8px 20px;border-radius:50px;border:1px solid rgba(255,255,255,0.08);color:rgba(255,255,255,0.4);font-size:0.8rem;font-weight:600;transition:all 0.2s;text-decoration:none">🔒 Client Audit Portal</a>
     </div>
-    <p style="font-size:0.7rem;color:rgba(255,255,255,0.25)">© 2026 Brandastic — Digital Marketing Agency · Costa Mesa, CA · <a href="tel:9498928944" style="color:rgba(255,255,255,0.25)">(949) 892-8944</a></p>
+    <p style="font-size:0.7rem;color:rgba(255,255,255,0.25)">© 2027 Brandastic — Digital Marketing Agency · Costa Mesa, CA · <a href="tel:9496172731" style="color:rgba(255,255,255,0.55)">(949) 617-2731</a></p>
   </div>
 </div>
 
@@ -1023,7 +1109,7 @@ function switchTab(idx, opts) {
 
 // Rotating headline word
 (function() {
-  var words = ["Revenue", "Profit", "Growth", "Clients", "Results"];
+  var words = ["school", "community", "business", "brand", "campus"];
   var idx = 0;
   var el = document.getElementById("rotatingWord");
   if (!el) return;
@@ -1109,7 +1195,7 @@ function submitAudit(e) {
 function showAuditThanks(form) {
   var live = document.getElementById("formLive");
   var thanks = document.getElementById("thankYou");
-  var card = document.querySelector(".hero-form .form-card");
+  var card = document.getElementById("fullAuditCard");
   if (live) live.style.display = "none";
   if (form) form.style.display = "none";
   if (card) card.classList.add("is-thanks");
@@ -1160,6 +1246,8 @@ function countUp() {
   });
 }
 window.addEventListener("scroll", countUp);
+window.addEventListener("load", countUp);
+countUp();
 
 // Theme toggle
 function toggleTheme() {
@@ -1261,7 +1349,7 @@ window.addEventListener('scroll', function() {
 @media(max-width:768px){#mobileCta{display:block}}
 #mobileCta.is-hidden{display:none!important}
 </style>
-<a href="#form" id="mobileCta">Start Your Audit →</a>
+<a href="#form" id="mobileCta">Request My Free Audit →</a>
 <script>
 (function(){
   var cta=document.getElementById('mobileCta');
@@ -1363,5 +1451,6 @@ window.addEventListener('scroll', function() {
 })();
 </script>
 <script src="/assets/brandastic-utm-passthrough.js"></script>
+<script src="/assets/ai-visibility.js"></script>
 </body>
 </html>
